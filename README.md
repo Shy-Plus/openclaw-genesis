@@ -1,5 +1,7 @@
 # 🪐 OpenClaw Genesis Prompt
 
+[中文版 README](./README_CN.md)
+
 **One prompt to awaken your OpenClaw Agent.**
 
 Turn a default OpenClaw install from a blank slate into an intelligent, opinionated, self-evolving AI companion — with battle-tested rules, memory systems, and safety guardrails baked in.
