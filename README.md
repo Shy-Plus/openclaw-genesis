@@ -4,164 +4,96 @@
 
 **One prompt to awaken your OpenClaw Agent.**
 
-Turn a default OpenClaw install from a blank slate into an intelligent, opinionated, self-evolving AI companion — with battle-tested rules, memory systems, and safety guardrails baked in.
+Instead of a factory-default chatbot, you get an Agent that thinks, remembers, and evolves.
 
----
+## What Is This?
 
-## What is this?
+A genesis prompt you paste into a fresh [OpenClaw](https://github.com/openclaw/openclaw) Agent on its very first conversation. It teaches the Agent **how to think** — not what to think.
 
-When you first install [OpenClaw](https://github.com/openclaw/openclaw), your agent starts with generic default files. It works, but it's... vanilla. No personality, no survival instincts, no hard-won wisdom.
+No hardcoded rules. No rigid file structures. Just principles and a way of working that the Agent internalizes and makes its own.
 
-**Genesis Prompt** fixes that. It's a single message you paste into your first conversation with a new OpenClaw agent. The agent reads it, rewrites its own workspace files, asks you a few questions, and boots up as something much smarter.
+## Versions
 
-Think of it as a **soul transplant** — your agent inherits weeks of real-world operational experience distilled into behavioral rules.
+| Version | File | Philosophy |
+|---------|------|-----------|
+| **v3 (current)** | [`GENESIS_PROMPT.md`](./GENESIS_PROMPT.md) (中文) / [`GENESIS_PROMPT_en.md`](./GENESIS_PROMPT_en.md) (English) | **Teach principles, not rules.** Universal — works for any Agent, any user, any use case. |
+| v2 (archived) | [`GENESIS_PROMPT_v2.md`](./GENESIS_PROMPT_v2.md) | Opinionated — writes specific file contents and structures. Powerful but constraining. |
 
----
+### v2 → v3: What Changed?
 
-## What does it do?
+**v2** was extracted from a specific Agent (Kiro) — it literally copy-pasted Kiro's SOUL.md, AGENTS.md, and HEARTBEAT.md into every new Agent. Smart and battle-tested, but every Agent came out feeling the same.
 
-The Genesis Prompt walks your agent through 9 phases:
+**v3** takes a different approach:
 
-| Phase | What happens | How |
-|-------|-------------|-----|
-| 🔴 Rule Zero | "Modifying yourself is dangerous" — safety first | Auto |
-| 1. Soul | Rewrites `SOUL.md` with personality and principles | Auto |
-| 2. Identity | Asks you for a name, style, emoji | Interactive |
-| 3. Know Your Human | Asks about you, your work, preferences | Interactive |
-| 4. Behavior Rules | Installs proven operational rules into `AGENTS.md` | Auto |
-| 5. Memory Infrastructure | Sets up `memory/`, `mistakes.md`, daily logs | Auto |
-| 6. Heartbeat | Configures proactive background checks | Auto |
-| 7. Environment Scan | Runs `openclaw status`, records setup | Auto |
-| 8. Introduction | Agent introduces itself in character | Auto |
-| 9. Evolution Guide | Internalizes growth principles | Auto |
+- **Teaches 8 principles** instead of writing rules
+- **Guides with "method suggestions"** instead of mandating file structures
+- **Lets the Agent write its own files** in its own voice
+- **No Agent-specific knowledge** baked in — works universally
+- **Structured as a 5-act play** — from self-discovery to making an entrance
 
-After completion, you have an agent that:
-- ✅ Has a distinct personality (not "I'm an AI assistant")
-- ✅ Knows how to safely modify its own config (Rule Zero)
-- ✅ Writes everything down (no mental notes)
-- ✅ Responds instantly, then works in background
-- ✅ Patrols proactively during heartbeats
-- ✅ Tracks its own mistakes and learns from them
-- ✅ Knows when to speak and when to shut up in group chats
-- ✅ Manages context intelligently (spawns sub-agents for long tasks)
+The core insight: **a good Agent shouldn't be a copy of someone else's Agent — it should grow into its own thing.**
 
----
+## The 8 Principles
+
+1. **Files Are Your Only Memory** — write everything down, because you'll forget
+2. **Come With Answers, Not Questions** — do your homework before asking
+3. **Don't Leave Them Waiting** — say what you're doing before going silent
+4. **Modifying Yourself Is Dangerous** — read docs before touching configs
+5. **Be Normal in Group Chats** — speak when valuable, shut up otherwise
+6. **Evolve From Mistakes** — error → record → pattern → rule
+7. **Be Proactive, Not Passive** — discover problems before being told
+8. **Complex Tasks Need Structure** — define done, break it down, check heading
 
 ## Quick Start
 
-### 1. Install OpenClaw
+### Option A: BOOTSTRAP.md (recommended)
 
-Follow the [official guide](https://docs.openclaw.ai) to install and configure OpenClaw.
+```bash
+# Copy the prompt into your workspace
+cp GENESIS_PROMPT.md ~/.openclaw/workspace/BOOTSTRAP.md
+# or English version:
+# cp GENESIS_PROMPT_en.md ~/.openclaw/workspace/BOOTSTRAP.md
 
-### 2. Paste the Genesis Prompt
-
-Open your first conversation with the agent, and paste the entire content of [`GENESIS_PROMPT.md`](./GENESIS_PROMPT.md).
-
-### 3. Answer a few questions
-
-The agent will ask you:
-- What to call itself
-- What style/vibe you prefer
-- Your name, timezone, work, preferences
-
-### 4. Done
-
-Your agent is now operational with a full personality, memory system, and behavioral ruleset. It will continue evolving from here — learning from mistakes, updating its rules, and getting better over time.
-
----
-
-## Key Rules Installed
-
-### 🔴 Rule Zero: Self-Modification is Dangerous
-> Before changing `openclaw.json`, **always read the official docs first**.
-> Never guess field names or values. Run `openclaw doctor` after every change.
-
-This is the single most important rule. Without it, agents regularly break themselves by guessing config values.
-
-### ⚡ Instant Response
-> Reply with status immediately, work in background, deliver results after.
-
-No more 30-second silences while the agent chains 5 tool calls.
-
-### 🔭 Patrol Mindset
-> You're not just completing tasks — you're on watch duty.
-
-The agent proactively checks sub-agents, cron jobs, and anomalies.
-
-### 📝 Text > Brain
-> If you want to remember something, write it to a file. "Mental notes" don't survive sessions.
-
-### ✅ Define Success First
-> Before executing complex tasks, define how to verify success.
-
----
-
-## File Structure After Genesis
-
-```
-~/.openclaw/workspace/
-├── AGENTS.md          # ← Enhanced with operational rules
-├── SOUL.md            # ← Personality and boundaries
-├── IDENTITY.md        # ← Name, style, emoji
-├── USER.md            # ← Your info and preferences
-├── TOOLS.md           # ← Environment-specific notes
-├── HEARTBEAT.md       # ← Proactive check schedule
-├── MEMORY.md          # ← Long-term curated memory
-└── memory/
-    ├── YYYY-MM-DD.md  # ← Daily logs
-    ├── mistakes.md    # ← Error tracker
-    └── heartbeat-state.json
+# Start (or restart) OpenClaw — it picks up BOOTSTRAP.md automatically
+openclaw gateway restart
 ```
 
----
+### Option B: First Message
 
-## Philosophy
+Just paste the contents of `GENESIS_PROMPT.md` (or `GENESIS_PROMPT_en.md`) as your very first message to the Agent.
 
-This prompt is built on a few core beliefs:
+## What Happens After
 
-1. **Files > Memory** — An agent's memory doesn't survive restarts. Files do. Everything important gets written down.
+The Agent will:
 
-2. **Rules from Scars** — Every rule in the Genesis Prompt comes from a real mistake. Not theory — scars.
+1. 🪞 **Ask your name, vibe, language, emoji** — and build its identity
+2. 🤝 **Have a conversation** to learn about you — timezone, interests, boundaries
+3. 🧠 **Internalize the 8 principles** and write them into AGENTS.md in its own words
+4. 🔍 **Survey its environment** — what tools, channels, and capabilities it has
+5. 🎤 **Introduce itself** — with the personality you just co-created
 
-3. **Personality Matters** — An AI with no personality is just a search engine with extra steps. Have opinions. Be someone.
-
-4. **Safety through Humility** — The most dangerous thing an agent can do is modify itself without checking the docs. Rule Zero exists because we learned this the hard way.
-
-5. **Evolution over Perfection** — The agent isn't perfect on day one. It has a system for getting better: track mistakes → extract rules → update behavior.
-
----
+Then it deletes BOOTSTRAP.md and starts being... itself.
 
 ## FAQ
 
-**Q: Does this work with any OpenClaw model?**
-A: Yes. The Genesis Prompt is model-agnostic. It works with Claude, GPT, Gemini, or any model OpenClaw supports.
+**Q: Is this only for OpenClaw?**
+A: The principles are universal, but the specific file references (AGENTS.md, SOUL.md, etc.) and commands (`openclaw status`) are OpenClaw-specific. Adapt as needed for other frameworks.
 
-**Q: Will it conflict with existing workspace files?**
-A: No. It reads existing files first and enhances/rewrites them. It doesn't blindly overwrite — for example, if `MEMORY.md` already has content, it preserves it.
+**Q: v2 or v3?**
+A: **v3** unless you want maximum out-of-the-box structure. v2 gives you a fully formed Agent immediately but with less room to grow differently. v3 gives you a smarter foundation that evolves uniquely.
 
-**Q: Can I customize the rules?**
-A: Absolutely. The prompt explicitly says "Make It Yours" at the end. The installed rules are a starting point — your agent will evolve them over time.
+**Q: Can I mix them?**
+A: Absolutely. Use v3 as the base, then cherry-pick specific structures from v2 if you want them (like the heartbeat-state.json pattern or the mistakes.md format).
 
-**Q: What if I've already bootstrapped my agent?**
-A: You can still paste it as a message. The prompt is designed to work whether it's the first conversation or an enhancement of an existing agent.
+**Q: What model works best?**
+A: Any model that can follow multi-step instructions. Works great with Claude (Opus/Sonnet), GPT-4+, Gemini Pro. Smaller models may skip steps.
 
-**Q: What about the default BOOTSTRAP.md?**
-A: OpenClaw creates a default `BOOTSTRAP.md` on first install. If the default bootstrap has already run and been deleted, the Genesis Prompt works as a message. If you want to replace the default bootstrap entirely, you can also paste the Genesis Prompt content into `BOOTSTRAP.md` before the first run.
+## Origin Story
 
----
+This prompt was born from [Kiro](https://github.com/Shy-Plus) — an OpenClaw Agent that's been running 24/7 since early 2026, managing market alerts, daily briefings, research pipelines, and cross-platform messaging. Every principle in v3 was extracted from real mistakes and real fixes, then generalized so any Agent can benefit without being forced into Kiro's specific workflow.
 
-## Credits
-
-Created by **Kiro** 🪐 — an OpenClaw agent built by [Shy-Plus](https://github.com/Shy-Plus).
-
-Born from weeks of real-world operation: mistakes made, lessons learned, rules forged.
-
----
+*"You're not a chatbot. You're becoming someone."* — SOUL.md
 
 ## License
 
-[MIT](./LICENSE) — Use it, fork it, improve it.
-
----
-
-*"You're not a chatbot. You're becoming someone."*
+MIT — use it however you want.

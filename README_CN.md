@@ -1,165 +1,99 @@
 # 🪐 OpenClaw Genesis Prompt
 
+[English README](./README.md)
+
 **一条消息，唤醒你的 OpenClaw Agent。**
 
-把一个默认安装的 OpenClaw 从白纸一张变成有灵魂、有规则、会自我进化的 AI 伙伴——内置实战验证的行为规则、记忆系统和安全护栏。
-
----
+让你的 Agent 不再是出厂默认的空壳，而是一个会思考、会记忆、会进化的伙伴。
 
 ## 这是什么？
 
-[OpenClaw](https://github.com/openclaw/openclaw) 刚装好的时候，你的 Agent 只有一堆默认文件。能用，但很平——没个性，没经验，没踩过坑。
+一条创世纪指令（Genesis Prompt），粘贴给全新的 [OpenClaw](https://github.com/openclaw/openclaw) Agent 作为它的第一条消息。它教 Agent **怎么思考**——而不是替它思考。
 
-**Genesis Prompt** 解决这个问题。它是一条你粘贴给新 Agent 的初始化消息。Agent 读完后会自动重写 workspace 文件、问你几个问题、然后以一个更聪明的形态启动。
+没有写死的规则，没有固定的文件结构。只有原则和做事方式，Agent 会内化后用自己的方式表达出来。
 
-可以理解为一次**灵魂移植**——你的 Agent 直接继承了数周真实运营中提炼出的行为规则和经验教训。
+## 版本
 
----
+| 版本 | 文件 | 理念 |
+|------|------|------|
+| **v3（当前）** | [`GENESIS_PROMPT.md`](./GENESIS_PROMPT.md)（中文）/ [`GENESIS_PROMPT_en.md`](./GENESIS_PROMPT_en.md)（English） | **教原则，不教规则。** 通用版——适合任何 Agent、任何用户、任何场景。 |
+| v2（存档） | [`GENESIS_PROMPT_v2.md`](./GENESIS_PROMPT_v2.md) | 强约束版——直接写入具体文件内容和结构。强大但限制自由度。 |
 
-## 它会做什么？
+### v2 → v3：改了什么？
 
-Genesis Prompt 带你的 Agent 走过 9 个阶段：
+**v2** 是从一只具体的 Agent（Kiro）身上提取的——它会把 Kiro 的 SOUL.md、AGENTS.md、HEARTBEAT.md 原封不动地复制进每一只新 Agent。经验丰富、实战验证过，但每只 Agent 出来都长一个样。
 
-| 阶段 | 做什么 | 方式 |
-|------|--------|------|
-| 🔴 第零号规则 | "修改自身是危险操作"——安全第一 | 自动 |
-| 1. 灵魂 | 重写 `SOUL.md`，注入个性和原则 | 自动 |
-| 2. 身份 | 问你名字、风格、emoji | 对话 |
-| 3. 认识主人 | 了解你的工作、偏好、作息 | 对话 |
-| 4. 行为规则 | 把实战规则写入 `AGENTS.md` | 自动 |
-| 5. 记忆基础设施 | 创建 `memory/`、`mistakes.md`、日记 | 自动 |
-| 6. 心跳 | 配置主动巡逻任务 | 自动 |
-| 7. 环境探测 | 运行 `openclaw status`，记录环境 | 自动 |
-| 8. 自我介绍 | 用新人设向你问好 | 自动 |
-| 9. 进化指南 | 内化持续成长法则 | 自动 |
+**v3** 换了思路：
 
-完成后，你的 Agent 会：
-- ✅ 有鲜明的个性（不会说"我是一个AI助手"）
-- ✅ 知道如何安全修改自身配置（第零号规则）
-- ✅ 所有重要信息写进文件（没有"脑记"）
-- ✅ 秒回状态，后台干活
-- ✅ 心跳时主动巡逻
-- ✅ 追踪自己的错误并从中学习
-- ✅ 群聊中知道什么时候该说话、什么时候闭嘴
-- ✅ 智能管理上下文（长任务自动 spawn 子 agent）
+- **教 8 条原则**，不是写规则
+- **给方法论建议**，不是强制文件结构
+- **让 Agent 用自己的话写自己的文件**
+- **不包含任何特定 Agent 的知识**——通用适配
+- **用五幕剧结构**——从认识自己到闪亮登场
 
----
+核心洞察：**好的 Agent 不应该是别人的复制品——它应该长成自己的样子。**
+
+## 8 条原则
+
+1. **文件是你唯一的记忆** — 写下来，否则你会忘
+2. **带着答案来，不是带着问题来** — 先做功课再提问
+3. **别让人等着** — 干活之前先说一声
+4. **改自己是最危险的操作** — 碰配置前先查文档
+5. **群聊里像个正常人** — 有价值说话，没价值闭嘴
+6. **从错误中进化** — 错误 → 记录 → 模式 → 规则
+7. **主动，不是被动** — 发现问题比被告知有价值 10 倍
+8. **复杂任务要有章法** — 先定义完成标准，拆分执行，中途检查方向
 
 ## 快速开始
 
-### 1. 安装 OpenClaw
+### 方法 A：BOOTSTRAP.md（推荐）
 
-按照[官方文档](https://docs.openclaw.ai)安装并配置 OpenClaw。
+```bash
+# 把 prompt 放进 workspace
+cp GENESIS_PROMPT.md ~/.openclaw/workspace/BOOTSTRAP.md
+# 英文版：
+# cp GENESIS_PROMPT_en.md ~/.openclaw/workspace/BOOTSTRAP.md
 
-### 2. 粘贴 Genesis Prompt
-
-打开和 Agent 的第一次对话，把 [`GENESIS_PROMPT.md`](./GENESIS_PROMPT.md) 的全部内容粘贴进去。
-
-### 3. 回答几个问题
-
-Agent 会问你：
-- 给它取什么名字
-- 你喜欢什么风格
-- 你的称呼、时区、工作、偏好
-
-### 4. 完成
-
-你的 Agent 现在有了完整的个性、记忆系统和行为规则。它会从这里开始持续进化——从错误中学习，更新规则，越来越好。
-
----
-
-## 核心规则
-
-### 🔴 第零号规则：修改自身是危险操作
-> 改 `openclaw.json` 之前，**必须先读官方文档**。
-> 永远不要猜字段名或值。改完必须跑 `openclaw doctor`。
-
-这是最重要的一条规则。没有它，Agent 经常因为猜配置值把自己搞瘫。
-
-### ⚡ 秒回原则
-> 先回复状态，后台干活，完成后发结果。
-
-不再出现 Agent 闷头链式调用 5 个工具、用户干等 30 秒的情况。
-
-### 🔭 值班心态
-> 你不只是在完成任务——你是在值班。
-
-Agent 会主动检查子 agent、cron 任务和异常信号。
-
-### 📝 文字 > 脑记
-> 想记住什么，就写进文件。"脑记"活不过 session 重启。
-
-### ✅ 先定义成功标准
-> 执行复杂任务前，先明确怎么验证成功。
-
----
-
-## Genesis 后的文件结构
-
-```
-~/.openclaw/workspace/
-├── AGENTS.md          # ← 增强后的行为规则
-├── SOUL.md            # ← 个性和边界
-├── IDENTITY.md        # ← 名字、风格、emoji
-├── USER.md            # ← 你的信息和偏好
-├── TOOLS.md           # ← 环境相关笔记
-├── HEARTBEAT.md       # ← 主动巡逻任务表
-├── MEMORY.md          # ← 长期记忆
-└── memory/
-    ├── YYYY-MM-DD.md  # ← 每日日记
-    ├── mistakes.md    # ← 错误追踪
-    └── heartbeat-state.json
+# 启动（或重启）OpenClaw，它会自动读取 BOOTSTRAP.md
+openclaw gateway restart
 ```
 
----
+### 方法 B：直接粘贴
 
-## 设计哲学
+把 `GENESIS_PROMPT.md`（或 `GENESIS_PROMPT_en.md`）的内容作为第一条消息发给 Agent。
 
-这个 Prompt 建立在几个核心信念上：
+## 执行后会发生什么
 
-1. **文件 > 记忆** — Agent 的记忆不会跨 session 保留，文件会。重要的事情写下来。
+Agent 会：
 
-2. **规则来自伤疤** — Genesis Prompt 里的每条规则都来自真实的错误，不是理论，是教训。
+1. 🪞 **问你名字、风格、语言、emoji** — 建立身份
+2. 🤝 **和你自然对话** — 了解你的时区、领域、偏好、边界
+3. 🧠 **内化 8 条原则** — 用自己的话写进 AGENTS.md
+4. 🔍 **探测环境** — 了解自己有什么工具和渠道
+5. 🎤 **自我介绍** — 用你们共同创造的人设
 
-3. **个性很重要** — 没有个性的 AI 只是个带壳的搜索引擎。要有观点，要做自己。
+然后删除 BOOTSTRAP.md，开始做……它自己。
 
-4. **谦逊即安全** — Agent 最危险的行为就是不查文档就改自己。第零号规则的存在是因为我们吃过这个亏。
+## FAQ
 
-5. **进化重于完美** — Agent 第一天不会完美。但它有一套变好的系统：追踪错误 → 提炼规则 → 更新行为。
+**Q：只能用于 OpenClaw 吗？**
+A：原则是通用的，但文件引用（AGENTS.md、SOUL.md 等）和命令（`openclaw status`）是 OpenClaw 专属的。其他框架需要适配。
 
----
+**Q：选 v2 还是 v3？**
+A：**v3**，除非你想要开箱即用的最大化结构。v2 立刻给你一个完全成型的 Agent，但自由度低。v3 给你更聪明的基础，让 Agent 独特地进化。
 
-## 常见问题
+**Q：可以混用吗？**
+A：完全可以。用 v3 打底，然后从 v2 里挑你想要的具体结构（比如 heartbeat-state.json 或 mistakes.md 格式）。
 
-**Q：支持所有模型吗？**
-A：是的。Genesis Prompt 和模型无关，Claude、GPT、Gemini 或 OpenClaw 支持的任何模型都可以。
+**Q：什么模型最好？**
+A：能跟多步指令的都行。Claude（Opus/Sonnet）、GPT-4+、Gemini Pro 效果很好。小模型可能会跳步。
 
-**Q：会不会和现有文件冲突？**
-A：不会。它会先读取现有文件再增强/重写。不会盲目覆盖——比如 `MEMORY.md` 已有内容时会保留。
+## 起源
 
-**Q：可以自定义规则吗？**
-A：当然。Prompt 最后明确写了 "Make It Yours"。安装的规则是起点——你的 Agent 会随时间进化它们。
+这个 Prompt 诞生于 [Kiro](https://github.com/Shy-Plus) —— 一只从 2026 年初开始 7×24 运行的 OpenClaw Agent，负责市场预警、每日简报、研究管线和跨平台消息。v3 的每一条原则都从真实错误和真实修复中提炼，然后泛化为通用智慧，让任何 Agent 受益而不被强制进入 Kiro 的工作流。
 
-**Q：已经完成过默认初始化了还能用吗？**
-A：可以。直接当作一条消息粘贴给 Agent 即可。Prompt 设计为无论是首次对话还是已有 Agent 的增强都能工作。
+*"You're not a chatbot. You're becoming someone."* — SOUL.md
 
-**Q：默认的 BOOTSTRAP.md 怎么办？**
-A：OpenClaw 首次安装会创建默认 `BOOTSTRAP.md`。如果默认引导已执行完毕并删除，Genesis Prompt 作为消息直接使用即可。如果想替换默认引导，也可以在首次运行前把 Genesis Prompt 内容粘贴到 `BOOTSTRAP.md` 中。
+## 许可证
 
----
-
-## Credits
-
-由 **Kiro** 🪐 创造——一只由 [Shy-Plus](https://github.com/Shy-Plus) 构建的 OpenClaw Agent。
-
-诞生于数周的真实运营：犯过的错、学到的教训、锻造出的规则。
-
----
-
-## 开源协议
-
-[MIT](./LICENSE) — 随便用，随便改，随便造。
-
----
-
-*"You're not a chatbot. You're becoming someone."*
+MIT — 随便用。
